@@ -1,0 +1,4 @@
+Bridge:   03447687 FRENCH BROAD RIVER NEAR FLETCHER, NC
+Upstream: 03443000 FRENCH BROAD RIVER AT BLANTYRE, NC
+Straight-line distance: 15.8 km
+Rows: 70080, missing bridge readings: 3

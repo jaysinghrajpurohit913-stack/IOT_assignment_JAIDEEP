@@ -1,0 +1,438 @@
+{
+ "version": 1,
+ "author": "Team",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "wokwi-esp32-devkit-v1",
+   "id": "esp",
+   "top": 150,
+   "left": 200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-hc-sr04",
+   "id": "sonar",
+   "top": -80,
+   "left": -60,
+   "attrs": {
+    "distance": "300"
+   }
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "upPot",
+   "top": -80,
+   "left": 180,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-slide-potentiometer",
+   "id": "batt",
+   "top": -90,
+   "left": 290,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-lcd1602",
+   "id": "lcd",
+   "top": -100,
+   "left": 520,
+   "attrs": {
+    "pins": "i2c"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "l1",
+   "top": 80,
+   "left": 420,
+   "attrs": {
+    "color": "green",
+    "label": "L1 Watch"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "l2",
+   "top": 80,
+   "left": 480,
+   "attrs": {
+    "color": "yellow",
+    "label": "L2 Caution"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "l3",
+   "top": 80,
+   "left": 540,
+   "attrs": {
+    "color": "red",
+    "label": "L3 Close"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r1",
+   "top": 170,
+   "left": 420,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r2",
+   "top": 200,
+   "left": 420,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "r3",
+   "top": 230,
+   "left": 420,
+   "attrs": {
+    "value": "220"
+   }
+  },
+  {
+   "type": "wokwi-buzzer",
+   "id": "bz",
+   "top": 120,
+   "left": 620,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "svA",
+   "top": 270,
+   "left": 500,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "svB",
+   "top": 390,
+   "left": 500,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "bSpike",
+   "top": 160,
+   "left": -40,
+   "attrs": {
+    "color": "red",
+    "label": "Debris spike"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "bGap",
+   "top": 250,
+   "left": -40,
+   "attrs": {
+    "color": "blue",
+    "label": "Hold: sensor gap"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "swStuck",
+   "top": 350,
+   "left": -20,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "swNet",
+   "top": 420,
+   "left": -20,
+   "attrs": {
+    "value": "1"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "t1",
+   "top": 375,
+   "left": -60,
+   "attrs": {
+    "text": "Stuck sensor (left = ON)"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "t2",
+   "top": 445,
+   "left": -60,
+   "attrs": {
+    "text": "Network down (left = ON)"
+   }
+  },
+  {
+   "type": "wokwi-text",
+   "id": "t3",
+   "top": -110,
+   "left": 180,
+   "attrs": {
+    "text": "Upstream gauge / Battery"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX0",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX0",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "esp:VIN",
+   "sonar:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:VIN",
+   "lcd:VCC",
+   "red",
+   []
+  ],
+  [
+   "esp:VIN",
+   "svA:V+",
+   "red",
+   []
+  ],
+  [
+   "esp:VIN",
+   "svB:V+",
+   "red",
+   []
+  ],
+  [
+   "esp:3V3",
+   "upPot:VCC",
+   "orange",
+   []
+  ],
+  [
+   "esp:3V3",
+   "batt:VCC",
+   "orange",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "sonar:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "upPot:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "batt:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "lcd:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "r1:2",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "r2:2",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "r3:2",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "bz:1",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "svA:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "svB:GND",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "bSpike:2.l",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "bGap:2.l",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.2",
+   "swStuck:1",
+   "black",
+   []
+  ],
+  [
+   "esp:GND.1",
+   "swNet:1",
+   "black",
+   []
+  ],
+  [
+   "esp:D5",
+   "sonar:TRIG",
+   "green",
+   []
+  ],
+  [
+   "esp:D18",
+   "sonar:ECHO",
+   "green",
+   []
+  ],
+  [
+   "esp:D34",
+   "upPot:SIG",
+   "green",
+   []
+  ],
+  [
+   "esp:D35",
+   "batt:SIG",
+   "green",
+   []
+  ],
+  [
+   "esp:D21",
+   "lcd:SDA",
+   "green",
+   []
+  ],
+  [
+   "esp:D22",
+   "lcd:SCL",
+   "green",
+   []
+  ],
+  [
+   "esp:D25",
+   "l1:A",
+   "green",
+   []
+  ],
+  [
+   "esp:D26",
+   "l2:A",
+   "green",
+   []
+  ],
+  [
+   "esp:D27",
+   "l3:A",
+   "green",
+   []
+  ],
+  [
+   "esp:D14",
+   "bz:2",
+   "green",
+   []
+  ],
+  [
+   "esp:D13",
+   "svA:PWM",
+   "green",
+   []
+  ],
+  [
+   "esp:D19",
+   "svB:PWM",
+   "green",
+   []
+  ],
+  [
+   "esp:D32",
+   "bSpike:1.l",
+   "green",
+   []
+  ],
+  [
+   "esp:D33",
+   "bGap:1.l",
+   "green",
+   []
+  ],
+  [
+   "esp:D4",
+   "swStuck:2",
+   "green",
+   []
+  ],
+  [
+   "esp:D15",
+   "swNet:2",
+   "green",
+   []
+  ],
+  [
+   "l1:C",
+   "r1:1",
+   "green",
+   []
+  ],
+  [
+   "l2:C",
+   "r2:1",
+   "green",
+   []
+  ],
+  [
+   "l3:C",
+   "r3:1",
+   "green",
+   []
+  ]
+ ],
+ "dependencies": {}
+}

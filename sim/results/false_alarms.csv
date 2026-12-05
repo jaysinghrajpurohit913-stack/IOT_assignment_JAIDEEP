@@ -1,0 +1,10 @@
+period,level,false,per_year
+whole,1,7,3.5
+whole,2,0,0.0
+whole,3,1,0.5
+tuning half,1,5,5.0
+tuning half,2,0,0.0
+tuning half,3,1,1.0
+test half,1,2,2.0
+test half,2,0,0.0
+test half,3,0,0.0

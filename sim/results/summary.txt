@@ -1,0 +1,29 @@
+Record: 2018-01-01 05:00:00+00:00 to 2020-01-01 04:45:00+00:00 (2.00 years)
+Watch 3.33 m | Warning 3.92 m | Danger 4.81 m | Highest 5.53 m | Deck bottom 7.03 m
+Travel time 135 min, bridge = -1.354 + 0.997 x upstream (r=0.820)
+Level 3 margin chosen on first half: 0.5 m
+Sensor height needed to cover Watch level: 3.70 m (A01NYUB limit 7.5 m)
+Danger-level crossings: 3 (case needs at least 4 clear peaks)
+
+Lead time table:
+             crossing_utc  lead_min  meets_60min   half
+2018-05-31 04:45:00+00:00      1260         True tuning
+2018-12-28 20:00:00+00:00       195         True tuning
+2019-04-20 00:45:00+00:00       195         True   test
+
+False alarms:
+     period  level  false  per_year
+      whole      1      7       3.5
+      whole      2      0       0.0
+      whole      3      1       0.5
+tuning half      1      5       5.0
+tuning half      2      0       0.0
+tuning half      3      1       1.0
+  test half      1      2       2.0
+  test half      2      0       0.0
+  test half      3      0       0.0
+
+Fault handling:
+gap_6h at 2018-12-28 17:00:00+00:00: detected after 15 min
+stuck_12h at 2018-03-08 05:00:00+00:00: detected after 345 min
+Spikes rejected: 25 of 25
